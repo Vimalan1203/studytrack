@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Helper &middot; StudyTrack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <div class="brand-text">
+          <h1>AI Helper</h1>
+          <p class="tagline">Summarize study notes and rank them by meaning</p>
+        </div>
+      </div>
+
+      <dl class="stat-strip">
+        <div class="stat stat-wide">
+          <dt>Assistant</dt>
+          <dd id="stat-mode">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Backend</dt>
+          <dd id="stat-status" class="status-dot">checking</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="/index.html">Roster</a>
+      <a href="/algorithms.html">Algorithms</a>
+      <a href="/assistant.html" aria-current="page">AI Helper</a>
+      <a href="/docs" class="nav-external">API Docs &nearr;</a>
+    </div>
+  </nav>
+
+  <main>
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <section id="summarize-section">
+      <div class="section-head">
+        <h2>Summarize notes</h2>
+        <p class="section-sub">Turns raw notes into a fixed JSON shape &mdash; always a topic, up to three key points, and a difficulty rating.</p>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="notes-input">Paste raw study notes</label>
+          <textarea id="notes-input" rows="8" placeholder="Binary search requires a sorted array. It halves the range each step! How fast is it? Logarithmic."></textarea>
+        </div>
+        <br>
+        <div class="control-row">
+          <button id="summarize-btn" type="button" class="btn btn-primary">Summarize</button>
+          <button id="sample-notes-btn" type="button" class="btn">Load sample notes</button>
+        </div>
+        <div id="summary-output" class="output" data-placeholder="The topic, difficulty and key points will appear here."></div>
+      </div>
+    </section>
+
+    <section id="notes-search-section">
+      <div class="section-head">
+        <h2>Semantic note search</h2>
+        <p class="section-sub">Embeds your query and five study notes as vectors, then ranks them by cosine similarity. A query matching nothing scores every note 0.0 rather than failing.</p>
+      </div>
+
+      <div class="panel">
+        <div class="control-row">
+          <div class="field">
+            <label for="note-query-input">Query</label>
+            <input id="note-query-input" type="text" placeholder="binary search algorithm" />
+          </div>
+          <button id="search-notes-btn" type="button" class="btn btn-primary">Search Notes</button>
+        </div>
+        <div id="notes-output" class="rank-list" data-placeholder="The five study notes will appear here, ranked by similarity."></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>StudyTrack &middot; the assistant runs offline by default; set <code>AI_MODE=real</code> to route it through Google Gemini</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>

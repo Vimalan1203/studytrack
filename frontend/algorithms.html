@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithms Engine &middot; StudyTrack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <div class="brand-text">
+          <h1>Algorithms Engine</h1>
+          <p class="tagline">Hand-written Insertion Sort and Binary Search over the live roster</p>
+        </div>
+      </div>
+
+      <dl class="stat-strip">
+        <div class="stat">
+          <dt>Students</dt>
+          <dd id="stat-total">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Backend</dt>
+          <dd id="stat-status" class="status-dot">checking</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="/index.html">Roster</a>
+      <a href="/algorithms.html" aria-current="page">Algorithms</a>
+      <a href="/assistant.html">AI Helper</a>
+      <a href="/docs" class="nav-external">API Docs &nearr;</a>
+    </div>
+  </nav>
+
+  <main>
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <section id="sort-section">
+      <div class="section-head">
+        <h2>Sort the roster</h2>
+        <p class="section-sub">Calls <code>/students/sorted</code>, which runs an Insertion Sort written by hand &mdash; an outer loop, an inner while loop that shifts larger elements right, and a final key placement. No built-in sort is used.</p>
+      </div>
+
+      <div class="panel">
+        <div class="control-row">
+          <button id="sort-age-btn" type="button" class="btn btn-primary">Sort by Age</button>
+          <button id="sort-name-btn" type="button" class="btn">Sort by Name</button>
+        </div>
+        <div id="sorted-list" class="rank-list" data-placeholder="Pick a sort order to run the engine."></div>
+      </div>
+    </section>
+
+    <section id="search-section">
+      <div class="section-head">
+        <h2>Find a student</h2>
+        <p class="section-sub">Calls <code>/students/search</code>, which sorts a copy of the roster by name and then runs an iterative Binary Search with the overflow-safe midpoint. An exact name is required; a miss returns 404.</p>
+      </div>
+
+      <div class="panel">
+        <div class="control-row">
+          <div class="field">
+            <label for="search-name-input">Exact student name</label>
+            <input id="search-name-input" type="text" placeholder="Priya Iyer" />
+          </div>
+          <button id="search-name-btn" type="button" class="btn btn-primary">Binary Search</button>
+        </div>
+        <div id="search-output" class="output" data-placeholder="The matching student record will appear here."></div>
+      </div>
+    </section>
+
+    <section id="report-section">
+      <div class="section-head">
+        <h2>Roster report</h2>
+        <p class="section-sub">Calls <code>/students/report</code>, which formats one f-string line per student and counts how many meet the minimum age.</p>
+      </div>
+
+      <div class="panel">
+        <div class="control-row">
+          <div class="field field-narrow">
+            <label for="report-age-input">Minimum age</label>
+            <input id="report-age-input" type="number" value="21" min="1" />
+          </div>
+          <button id="report-btn" type="button" class="btn btn-primary">Build Report</button>
+        </div>
+        <pre id="algorithms-output" class="output" data-placeholder="The formatted report will appear here."></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>StudyTrack &middot; FastAPI + SQLAlchemy + vanilla JS</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="algorithms.js"></script>
+</body>
+</html>

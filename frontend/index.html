@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Roster &middot; StudyTrack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <div class="brand-text">
+          <h1>Student Roster</h1>
+          <p class="tagline">Live records from the StudyTrack database</p>
+        </div>
+      </div>
+
+      <dl class="stat-strip">
+        <div class="stat">
+          <dt>Students</dt>
+          <dd id="stat-total">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Average age</dt>
+          <dd id="stat-avg-age">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Backend</dt>
+          <dd id="stat-status" class="status-dot">checking</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="/index.html" aria-current="page">Roster</a>
+      <a href="/algorithms.html">Algorithms</a>
+      <a href="/assistant.html">AI Helper</a>
+      <a href="/docs" class="nav-external">API Docs &nearr;</a>
+    </div>
+  </nav>
+
+  <main>
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <section id="add-section">
+      <div class="section-head">
+        <h2>Add a student</h2>
+        <p class="section-sub">Creates the record through this app's own backend and adds its card below straight away.</p>
+      </div>
+
+      <div class="panel">
+        <form id="student-form">
+          <div class="field">
+            <label for="name-input">Name</label>
+            <input id="name-input" name="name" type="text" placeholder="Neha Verma" required />
+          </div>
+          <div class="field">
+            <label for="email-input">Email</label>
+            <input id="email-input" name="email" type="text" placeholder="neha.verma@example.com" required />
+          </div>
+          <div class="field field-narrow">
+            <label for="age-input">Age</label>
+            <input id="age-input" name="age" type="number" min="1" placeholder="27" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="roster-section">
+      <div class="section-head section-head-row">
+        <div>
+          <h2>Roster</h2>
+          <p class="section-sub">Edit an age inline, or remove a student. Both write straight through to the database.</p>
+        </div>
+        <span id="roster-count" class="pill">0 students</span>
+      </div>
+
+      <section id="roster-list"></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>StudyTrack &middot; FastAPI + SQLAlchemy + vanilla JS</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="roster.js"></script>
+</body>
+</html>

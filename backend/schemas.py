@@ -95,3 +95,9 @@ class NoteScore(BaseModel):
     id: int
     text: str
     score: float
+
+
+class AssistantMode(BaseModel):
+    mode: str
+    chat_model: Optional[str] = None
+    embed_model: Optional[str] = None

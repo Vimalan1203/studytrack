@@ -1,0 +1,851 @@
+/* ==========================================================================
+   StudyTrack dashboard styles
+   ========================================================================== */
+
+:root {
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --surface-sunken: #f0f2f9;
+  --ink: #171a2b;
+  --ink-soft: #5b6480;
+  --ink-faint: #8a93ac;
+  --line: #dfe3ef;
+  --line-strong: #c3cadf;
+  --accent: #4f46e5;
+  --accent-dark: #3b32c4;
+  --accent-soft: #eef0ff;
+  --danger: #c02626;
+  --danger-soft: #fdecec;
+  --ok: #17915d;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(23, 26, 43, 0.06);
+  --shadow-md: 0 4px 16px rgba(23, 26, 43, 0.08);
+  --shell: 1180px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12141f;
+    --surface: #1b1e2c;
+    --surface-sunken: #171a26;
+    --ink: #eef0f7;
+    --ink-soft: #a7afc7;
+    --ink-faint: #7b849d;
+    --line: #2c3145;
+    --line-strong: #3a4058;
+    --accent: #8b83ff;
+    --accent-dark: #a49dff;
+    --accent-soft: #262a45;
+    --danger: #ff8080;
+    --danger-soft: #3a2029;
+    --ok: #4ad2a0;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+  padding: 26px 0 22px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(900px 260px at 8% -40%, rgba(79, 70, 229, 0.16), transparent 70%),
+    var(--surface);
+}
+
+.header-inner,
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, var(--accent), #7c6cf5);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+.site-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.tagline {
+  margin: 3px 0 0 0;
+  color: var(--ink-soft);
+  font-size: 0.87rem;
+}
+
+.stat-strip {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.stat {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  min-width: 96px;
+}
+
+.stat dt {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.stat dd {
+  margin: 2px 0 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-wide {
+  min-width: 150px;
+}
+
+.stat-wide dd {
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-dot {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+}
+
+.status-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  flex-shrink: 0;
+}
+
+.status-ok {
+  color: var(--ok);
+}
+
+.status-ok::before {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(23, 145, 93, 0.16);
+}
+
+.status-down {
+  color: var(--danger);
+}
+
+.status-down::before {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px rgba(192, 38, 38, 0.16);
+}
+
+/* ------------------------------------------------------------------- nav */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.nav-inner {
+  gap: 4px;
+  justify-content: flex-start;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.site-nav a {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav-external {
+  margin-left: auto;
+  color: var(--ink-faint) !important;
+  font-weight: 500 !important;
+}
+
+/* ------------------------------------------------------------------ main */
+
+main {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 32px 28px 56px 28px;
+}
+
+section {
+  margin-bottom: 44px;
+}
+
+.section-head {
+  margin-bottom: 16px;
+}
+
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.section-head h2 {
+  font-size: 1.35rem;
+}
+
+.section-sub {
+  margin: 5px 0 0 0;
+  max-width: 78ch;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.section-sub code {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.panel {
+  padding: 22px;
+  margin: 0 0 18px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  margin: 0 0 14px 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.list-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.list-head .panel-title {
+  margin: 0;
+}
+
+.pill {
+  padding: 3px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------- error banner */
+
+.error-banner {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 18px;
+  margin: 0 0 24px 0;
+  border: 1px solid var(--danger);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.error-banner::before {
+  content: "!";
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------ forms & controls */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.field-narrow {
+  flex: 0 0 110px;
+}
+
+label {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+#student-form,
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.control-row {
+  margin-bottom: 14px;
+}
+
+.control-row:last-of-type {
+  margin-bottom: 0;
+}
+
+.btn {
+  display: inline-flex;
+  gap: 7px;
+  align-items: baseline;
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #ffffff;
+}
+
+.btn-note {
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* ----------------------------------------------------------- roster grid */
+
+/* Box model made explicit on the roster container: padding + margin + border. */
+#roster-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 8px;
+  padding: 14px;
+  margin: 0 0 16px 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  min-height: 130px;
+}
+
+#roster-list:empty::after {
+  content: "No students on the roster yet. Add one with the form above.";
+  grid-column: 1 / -1;
+  align-self: center;
+  padding: 24px;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Box model made explicit on every card: padding + margin + border. */
+.student-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  margin: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.student-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card-head {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.card-identity {
+  min-width: 0;
+}
+
+.student-card .student-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-card .student-email {
+  margin: 1px 0 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-card .student-age {
+  align-self: flex-start;
+  padding: 3px 10px;
+  margin: 0 0 14px 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding-top: 12px;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+
+.card-actions .age-input {
+  width: 66px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.card-actions button {
+  padding: 6px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.save-age-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.delete-btn {
+  margin-left: auto;
+  color: var(--danger) !important;
+}
+
+.delete-btn:hover {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* ----------------------------------------------------------- ranked lists */
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin: 14px 0 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  min-height: 52px;
+}
+
+.rank-list:empty::before {
+  content: attr(data-placeholder);
+  padding: 12px 4px;
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.rank-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.rank-index {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.rank-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.rank-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank-title-wrap {
+  font-weight: 500;
+  overflow: visible;
+  white-space: normal;
+}
+
+.rank-meta {
+  margin: 1px 0 0 0;
+  color: var(--ink-soft);
+  font-size: 0.79rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank-tag {
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.score-bar {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.score-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* --------------------------------------------------------------- outputs */
+
+.output {
+  padding: 14px 16px;
+  margin: 14px 0 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-family: "Cascadia Code", Consolas, "SF Mono", monospace;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  min-height: 52px;
+}
+
+.output:empty::before {
+  content: attr(data-placeholder);
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.output p {
+  margin: 0 0 4px 0;
+}
+
+.output ul {
+  margin: 6px 0 0 0;
+  padding-left: 18px;
+}
+
+.output li {
+  margin-bottom: 6px;
+}
+
+.output li::marker {
+  color: var(--accent);
+}
+
+.output-miss {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.summary-label {
+  color: var(--ink-faint);
+}
+
+.score-tag {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.site-footer {
+  padding: 22px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.site-footer p {
+  max-width: var(--shell);
+  margin: 0 auto;
+  color: var(--ink-faint);
+  font-size: 0.83rem;
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 600px) {
+  /* Cards drop from the multi-column grid to a single column. */
+  #roster-list {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .header-inner,
+  .nav-inner,
+  .site-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  main {
+    padding: 24px 16px 40px 16px;
+  }
+
+  .stat-strip {
+    width: 100%;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+  }
+
+  #student-form .field,
+  .control-row .field {
+    flex: 1 1 100%;
+  }
+
+  #student-form .btn,
+  .control-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .rank-row {
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    position: static;
+  }
+
+  .nav-inner {
+    overflow-x: auto;
+  }
+}
