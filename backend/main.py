@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import List, Optional
@@ -11,6 +12,9 @@ from sqlalchemy.orm import Session
 from . import ai_service, algorithms, config, crud, schemas
 from .database import Base, SessionLocal, engine, get_db
 from .seed_data import seed_if_empty
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(name)s] %(message)s")
+logger = logging.getLogger("studytrack")
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
@@ -27,18 +31,18 @@ async def lifespan(app: FastAPI):
     db = SessionLocal()
     try:
         if seed_if_empty(db):
-            print("[startup] Seeded StudyTrack roster with 8 students and 6 enrollments.")
+            logger.info("[startup] Seeded StudyTrack roster with 8 students and 6 enrollments.")
         else:
-            print("[startup] Existing roster found - skipping seed.")
+            logger.info("[startup] Existing roster found - skipping seed.")
     finally:
         db.close()
 
     if ai_service.active_mode() == "real":
-        print(f"[startup] AI assistant: real mode (Gemini {config.GEMINI_CHAT_MODEL}).")
+        logger.info(f"[startup] AI assistant: real mode (Gemini {config.GEMINI_CHAT_MODEL}).")
     elif config.AI_MODE == "real":
-        print("[startup] AI assistant: AI_MODE=real but GEMINI_API_KEY is empty - using mock mode.")
+        logger.info("[startup] AI assistant: AI_MODE=real but GEMINI_API_KEY is empty - using mock mode.")
     else:
-        print("[startup] AI assistant: mock mode (offline, no API key needed).")
+        logger.info("[startup] AI assistant: mock mode (offline, no API key needed).")
     yield
 
 
@@ -70,7 +74,7 @@ def students_sorted(
 @app.get("/students/search", response_model=schemas.StudentRead, tags=["algorithms"])
 def students_search(name: str, db: Session = Depends(get_db)):
     students = crud.students_as_dicts(db)
-    by_name = sorted(students, key=lambda student: student["name"])
+    by_name = sorted(students, key=lambda student: student["name"].casefold())
     result = algorithms.binary_search_by_name(by_name, name)
     if result == -1:
         raise HTTPException(status_code=404, detail=f"No student named '{name}'")
