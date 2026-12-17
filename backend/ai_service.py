@@ -259,14 +259,15 @@ def cosine_similarity(vec_a: List[float], vec_b: List[float]) -> float:
     return dot / (norm_a * norm_b)
 
 
-# Real embeddings are stable per string, so one cache spares us five calls per search.
-_embedding_cache: Dict[str, List[float]] = {}
+# Only the fixed NOTES are cached (bounded to len(NOTES)). User queries are not cached,
+# otherwise every distinct search string would grow the dict forever.
+_note_embedding_cache: Dict[int, List[float]] = {}
 
 
-def _cached_gemini_embed(text: str) -> List[float]:
-    if text not in _embedding_cache:
-        _embedding_cache[text] = _gemini_embed(text)
-    return _embedding_cache[text]
+def _note_embedding(note: dict) -> List[float]:
+    if note["id"] not in _note_embedding_cache:
+        _note_embedding_cache[note["id"]] = _gemini_embed(note["text"])
+    return _note_embedding_cache[note["id"]]
 
 
 def search_notes(query: str) -> List[Dict[str, Union[int, str, float]]]:
@@ -277,9 +278,7 @@ def search_notes(query: str) -> List[Dict[str, Union[int, str, float]]]:
     # modes fall through to the mock path where it scores 0.0 against every note.
     if real_mode_enabled() and query.strip():
         try:
-            vectors = [_cached_gemini_embed(query)] + [
-                _cached_gemini_embed(note["text"]) for note in NOTES
-            ]
+            vectors = [_gemini_embed(query)] + [_note_embedding(note) for note in NOTES]
         except (urllib.error.URLError, OSError, KeyError, IndexError, ValueError,
                 json.JSONDecodeError) as exc:
             logger.warning("Gemini embedding failed (%s); falling back to mock mode.", exc)

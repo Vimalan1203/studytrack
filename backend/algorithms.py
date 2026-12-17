@@ -22,15 +22,19 @@ def insertion_sort_by_field(students: List[dict], field: str) -> List[dict]:
 def binary_search_by_name(
     sorted_by_name_list: List[dict], name: str
 ) -> Union[dict, int]:
-    """Iterative binary search over a list already sorted alphabetically by name."""
+    """Iterative, case-insensitive binary search.
+
+    The list must already be sorted by name.casefold().
+    """
+    target = name.strip().casefold()
     low = 0
     high = len(sorted_by_name_list) - 1
     while low <= high:
         mid = low + (high - low) // 2
-        candidate = sorted_by_name_list[mid]["name"]
-        if candidate == name:
+        candidate = sorted_by_name_list[mid]["name"].casefold()
+        if candidate == target:
             return sorted_by_name_list[mid]
-        if candidate < name:
+        if candidate < target:
             low = mid + 1
         else:
             high = mid - 1

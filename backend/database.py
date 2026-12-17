@@ -3,9 +3,13 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 from .config import DATABASE_URL
 
-engine = create_engine(
-    DATABASE_URL, connect_args={"check_same_thread": False}
-)
+
+def connect_args_for(url: str) -> dict:
+    """check_same_thread is a SQLite-only option; other drivers (e.g. Postgres) reject it."""
+    return {"check_same_thread": False} if url.startswith("sqlite") else {}
+
+
+engine = create_engine(DATABASE_URL, connect_args=connect_args_for(DATABASE_URL))
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
